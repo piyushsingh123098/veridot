@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Veridot privacy policy: what the extension reads, where it is sent, and what stays in your browser.">
+<link rel="icon" href="https://piyushsingh123098.github.io/veridot/icon.png">
+<title>Veridot privacy policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#edebe6;--mist:#8a9099;--line:rgba(237,235,230,.14);--green:#00ba7c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.62 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+header.band{border-bottom:1px solid var(--line);padding-block:22px}
+.mark{font:600 22px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;display:inline-flex;align-items:baseline;color:var(--ink);text-decoration:none}
+.mark .i{position:relative}
+.mark .i b{position:absolute;left:calc(50% + .05em);top:.1em;width:.22em;height:.22em;border-radius:50%;background:var(--green);transform:translateX(-50%);box-shadow:0 0 .4em rgba(0,186,124,.7)}
+h1{font-weight:500;font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px}
+.date{color:var(--mist);margin:0 0 34px;font-size:15px}
+.lede{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(23px,3.2vw,30px);line-height:1.3;letter-spacing:-.01em;margin:0 0 12px}
+.flow{display:grid;gap:10px;margin:36px 0 10px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step b{font-weight:500}
+.step span{color:rgba(237,235,230,.78)}
+h2{font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.2;margin:46px 0 10px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:6px 0}
+li::marker{color:var(--mist)}
+a{color:var(--ink);text-decoration-color:rgba(237,235,230,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+.muted{color:var(--mist)}
+footer.band{border-top:1px solid var(--line);margin-top:40px;color:var(--mist);font-size:14px}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:2px}}
+</style>
+
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="mark" href="../">Ver<span class="i">ı<b></b></span>dot</a></div></header>
+
+<main class="band"><div class="wrap">
+  <h1>Privacy policy</h1>
+  <p class="date">Effective 18 December 2026</p>
+
+  <p class="lede">Veridot has no servers and no accounts. Everything it keeps stays in your browser, and the only thing it sends out is the text of posts, to the AI services you connect, so they can be checked.</p>
+
+  <div class="flow" aria-label="Where your data goes">
+    <div class="step"><b>Read</b><span>The text and author name of posts in your X feed, including posts X has loaded just below where you are.</span></div>
+    <div class="step"><b>Sent</b><span>That text goes to Groq and Google's Gemini API, using your own API keys, to be sorted and fact-checked. In on-device mode it goes nowhere: Chrome's built-in AI runs on your computer.</span></div>
+    <div class="step"><b>Kept</b><span>Your keys, saved ideas, recent verdicts and settings, stored only in this browser.</span></div>
+    <div class="step"><b>Never</b><span>Sent to the developer, sold, shared with advertisers, or used to track you.</span></div>
+  </div>
+
+  <h2>What Veridot reads</h2>
+  <p>Veridot runs only on x.com and twitter.com. On those pages it reads:</p>
+  <ul>
+    <li>the text of posts in your feed, any link preview text attached to them, and the author's display name and handle;</li>
+    <li>the post's public ID, so a verdict can be shown next to the right post and reused when you scroll back.</li>
+  </ul>
+  <p>It does not read your direct messages, your password, your cookies, your browsing history or any other website.</p>
+
+  <h2>Where your data is sent</h2>
+  <p>To check posts, Veridot sends their text and author name to the AI services you choose:</p>
+  <ul>
+    <li><b>Groq</b> (api.groq.com), to sort posts, spot ideas and, as a backup, search the web. See <a href="https://groq.com/privacy-policy/">Groq's privacy policy</a>.</li>
+    <li><b>Google Gemini API</b> (generativelanguage.googleapis.com), to fact-check news with Google Search. See <a href="https://ai.google.dev/gemini-api/terms">the Gemini API terms</a>, including how free-tier data may be used.</li>
+  </ul>
+  <p>These requests use your own API keys, so they happen under your accounts with those services and their policies apply. Veridot's developer never receives them.</p>
+  <p>If you skip the keys, Veridot uses Chrome's built-in AI, which runs on your device, and no post text leaves your computer.</p>
+  <p>When you click Deep dive on a saved idea, that post's text is sent the same way to write a summary and a research prompt. The buttons that open the prompt in Claude, ChatGPT or Perplexity send it to those sites only when you click them.</p>
+
+  <h2>What stays in your browser</h2>
+  <ul>
+    <li><b>API keys</b>, in the extension's private storage, which x.com cannot read.</li>
+    <li><b>Saved ideas</b> and their deep dives.</li>
+    <li><b>Recent verdicts</b>, so the same post or claim isn't checked twice.</li>
+    <li><b>Settings</b>, daily usage counts and where you placed the on-screen counter.</li>
+  </ul>
+  <p>None of this is synced or uploaded. It stays on this browser profile until you delete it.</p>
+
+  <h2>What Veridot never does</h2>
+  <ul>
+    <li>No analytics, tracking pixels, advertising or cookies.</li>
+    <li>No selling or sharing of data with third parties beyond the AI services above.</li>
+    <li>No use of your data for anything other than marking posts and saving your ideas.</li>
+    <li>No code loaded from the internet: everything that runs is inside the extension you installed.</li>
+  </ul>
+  <p>Veridot's use of information follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
+
+  <h2>Deleting your data</h2>
+  <ul>
+    <li>Delete one idea, or all of them, from the Ideas tab in the extension.</li>
+    <li>Clear saved verdicts from Settings, under Models.</li>
+    <li>Remove Veridot from Chrome to delete everything it stored, including your keys.</li>
+    <li>To stop a key working entirely, delete it at <a href="https://console.groq.com/keys">console.groq.com/keys</a> or <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>.</li>
+  </ul>
+
+  <h2>Accuracy</h2>
+  <p>Veridot uses AI and can make mistakes. A verdict is a pointer to sources, not a final ruling. Check important claims at the source before you share them.</p>
+
+  <h2>Children</h2>
+  <p>Veridot is not directed at children under 13 and does not knowingly collect information from them.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date. Changes that send data somewhere new will also be shown in the extension before they take effect.</p>
+
+  <h2>Questions</h2>
+  <p>Ask about this policy or your data by opening an issue at <a href="https://github.com/piyushsingh123098/veridot/issues">github.com/piyushsingh123098/veridot/issues</a>.</p>
+</div></main>
+
+<footer class="band"><div class="wrap">Veridot is not affiliated with X.</div></footer>
+</body>
+</html>

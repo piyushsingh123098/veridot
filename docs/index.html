@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Free Chrome extension that marks posts on your X feed as verified, likely false or unverified, and saves good ideas. Install in four steps.">
+<link rel="icon" href="https://piyushsingh123098.github.io/veridot/icon.png">
+<title>Install Veridot</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Veridot: know what's true before you share it">
+<meta property="og:description" content="Free Chrome extension. Green, red and amber dots on your X feed, checked live.">
+<meta property="og:url" content="https://piyushsingh123098.github.io/veridot/">
+<meta property="og:image" content="https://piyushsingh123098.github.io/veridot/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#edebe6;--mist:#8a9099;--line:rgba(237,235,230,.14);--lift:rgba(237,235,230,.05);--green:#00ba7c;--red:#f4212e;--amber:#ffad1f;--blue:#8ab4f8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+header.band{padding-block:20px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mark{font:600 22px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;display:inline-flex;align-items:baseline}
+.mark .i{position:relative}
+.mark .i b{position:absolute;left:calc(50% + .05em);top:.1em;width:.22em;height:.22em;border-radius:50%;background:var(--green);transform:translateX(-50%);box-shadow:0 0 .4em rgba(0,186,124,.7)}
+.beta{font-size:13px;color:var(--mist)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-weight:500;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-.045em;margin:0 0 18px}
+h1 em{display:block;font:italic 300 1.04em/1.05 "Newsreader",Georgia,serif;letter-spacing:-.02em}
+.lede{font-size:18px;color:rgba(237,235,230,.75);max-width:470px;margin:0 0 28px}
+.dl{display:inline-flex;align-items:center;gap:16px;padding:7px 7px 7px 24px;border-radius:999px;background:var(--ink);color:#000;text-decoration:none;font-weight:500;font-size:17px}
+.dl .ring{width:42px;height:42px;border-radius:50%;background:#000;color:var(--ink);display:grid;place-items:center}
+.dl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl:focus-visible,.copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.meta{margin:14px 0 0;font-size:13.5px;color:var(--mist)}
+.meta a{color:var(--ink)}
+
+/* the picture: Chrome's extensions page, with what to click marked */
+.chrome{border-radius:16px;border:1px solid var(--line);background:#202124;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#35363a}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#5f6368}
+.url{flex:1;padding:6px 12px;border-radius:999px;background:#202124;color:#e8eaed;font:13px "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{padding:16px 18px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e8eaed}
+.top b{font-weight:500;font-size:18px}
+.dev{display:flex;align-items:center;gap:8px;font-size:13px;color:#e8eaed;position:relative}
+.tog{width:32px;height:16px;border-radius:999px;background:var(--blue);position:relative}
+.tog::after{content:"";position:absolute;right:-2px;top:-2px;width:20px;height:20px;border-radius:50%;background:#e8f0fe;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.acts span{padding:6px 12px;border-radius:6px;border:1px solid #5f6368;color:var(--blue);font-size:13px;font-weight:500;position:relative}
+.card{display:flex;gap:12px;padding:14px;border-radius:10px;background:#292a2d}
+.card img{width:40px;height:40px;border-radius:10px;flex:none}
+.card b{display:block;color:#e8eaed;font-weight:500}
+.card span{font-size:13px;color:#9aa0a6}
+.hot{outline:2px solid var(--green);outline-offset:4px;border-radius:999px}
+.acts .hot{border-radius:8px}
+.num,.acts .num{position:absolute;padding:0;border:0;border-radius:50%;top:-12px;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#000;font-size:12px;font-weight:600;display:grid;place-items:center}
+
+/* steps */
+h2{font-weight:500;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;line-height:1.05;margin:0 0 8px}
+.sub{color:var(--mist);margin:0 0 30px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+ol.steps li{padding:22px 22px 6px 0;border-right:1px solid var(--line);padding-left:22px}
+ol.steps li:first-child{padding-left:0}
+ol.steps li:last-child{border-right:0}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font-size:13px;color:var(--mist);margin-bottom:12px}
+ol.steps b{display:block;font-weight:500;font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+ol.steps p{margin:0 0 12px;color:rgba(237,235,230,.75);font-size:15px}
+code{font:13.5px "IBM Plex Mono",monospace;padding:2px 6px;border-radius:6px;background:var(--lift);border:1px solid var(--line);overflow-wrap:anywhere}
+.copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:28px}
+.copy:hover{border-color:rgba(237,235,230,.45)}
+.warn{margin:8px 0 12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,173,31,.25);background:rgba(255,173,31,.07);color:rgba(237,235,230,.85);font-size:14px}
+ol.steps .warn b{display:inline;margin:0;font-size:inherit;color:var(--amber);font-weight:500}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.two h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0 0 10px}
+.two p,.two li{color:rgba(237,235,230,.78)}
+.two ul{padding-left:20px;margin:0}
+.two li{margin:6px 0}
+.two li::marker{color:var(--mist)}
+.rule{border-top:1px solid var(--line)}
+footer.band{border-top:1px solid var(--line);color:var(--mist);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:minmax(0,1fr)}ol.steps li{border-right:0;border-bottom:1px solid var(--line);padding-left:0;padding-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="mark">Ver<span class="i">ı<b></b></span>dot</span>
+  <span class="beta">Free beta for Chrome</span>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Install Veridot <em>in four steps</em></h1>
+    <p class="lede">Veridot checks your X feed as you scroll: green when sources confirm a post, red when they contradict it, amber when nobody knows yet. While it's in beta, you load it into Chrome yourself. It takes about two minutes.</p>
+    <a class="dl" id="dl" href="https://github.com/piyushsingh123098/veridot/releases/latest/download/veridot.zip">Download veridot.zip
+      <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
+    </a>
+    <p class="meta">Free. Works on Chrome for Windows, Mac and Linux. <a href="https://github.com/piyushsingh123098/veridot">See the code on GitHub</a></p>
+  </div>
+
+  <div class="chrome" role="img" aria-label="Chrome's extensions page with Developer mode switched on, the Load unpacked button marked, and Veridot installed">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chrome://extensions</span></div>
+    <div class="page">
+      <div class="top"><b>Extensions</b><span class="dev">Developer mode <span class="tog hot"></span><span class="num">3</span></span></div>
+      <div class="acts"><span class="hot">Load unpacked<span class="num">4</span></span><span>Pack extension</span><span>Update</span></div>
+      <div class="card"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230a0b0d'/%3E%3Ccircle cx='17' cy='17' r='8' fill='none' stroke='%23edebe6' stroke-width='3.4'/%3E%3Cpath d='M23 23l8 8' stroke='%23edebe6' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='17' r='3.2' fill='%2300ba7c'/%3E%3C/svg%3E"><div><b>Veridot 1.0.0</b><span>Live fact-check dots on your X feed.</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <h2>The four steps</h2>
+  <p class="sub">The numbers match the picture above.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><b>Download</b><p>Click <strong>Download veridot.zip</strong> above.</p></li>
+    <li><span class="n">2</span><b>Unzip it</b><p>On Windows, right-click the file and choose <strong>Extract All</strong>. On Mac, double-click it.</p>
+      <p class="warn"><b>Check:</b> open the new folder. You should see <code>manifest.json</code> straight away. If you see another folder instead, use that inner folder in step 4.</p>
+      <p>Keep this folder; Chrome runs Veridot from it.</p></li>
+    <li><span class="n">3</span><b>Turn on Developer mode</b><p>Open a new tab and paste this into the address bar:</p>
+      <p><button class="copy" id="copy" type="button">Copy chrome://extensions</button></p>
+      <p>Switch on <strong>Developer mode</strong> at the top right.</p></li>
+    <li><span class="n">4</span><b>Load unpacked</b><p>Click <strong>Load unpacked</strong> and select the folder from step 2. Veridot opens its setup page. Pin it from the puzzle icon in Chrome's toolbar.</p></li>
+  </ol>
+</div></section>
+
+<section class="band rule"><div class="wrap two">
+  <div>
+    <h3>Updating</h3>
+    <p>When a new version is out, the Veridot icon shows <strong>NEW</strong> and the menu links to the download.</p>
+    <ul>
+      <li>Download and unzip the new version.</li>
+      <li>Replace everything inside your Veridot folder with the new files.</li>
+      <li>On <code>chrome://extensions</code>, click the reload arrow on Veridot.</li>
+    </ul>
+    <p>Your keys and saved ideas stay. Removing Veridot from Chrome deletes them, so use <strong>Back up ideas</strong> in the Ideas tab first.</p>
+  </div>
+  <div>
+    <h3>Is this safe?</h3>
+    <ul>
+      <li>The full code is public on GitHub, so you can read exactly what it does.</li>
+      <li>It only asks Chrome for storage, plus access to x.com and the two AI services it uses.</li>
+      <li>No account, no tracking, no servers. Your keys and ideas stay in your browser.</li>
+      <li>If Chrome asks whether to turn off developer-mode extensions, choose to keep Veridot.</li>
+    </ul>
+    <p>Veridot uses AI and can make mistakes. Check important claims at the source before you share them.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span><a href="privacy/">Privacy policy</a></span>
+  <span>Veridot is not affiliated with X.</span>
+</div></footer>
+
+<script>
+{
+  const b = document.getElementById("copy");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("chrome://extensions"); b.textContent = "Copied. Paste it in a new tab"; }
+    catch { b.textContent = "Type chrome://extensions in a new tab"; }
+  });
+}
+</script>
+</body>
+</html>
