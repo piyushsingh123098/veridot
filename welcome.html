@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veridot</title>
+  <link rel="icon" href="icons/32.png" />
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+
+<!-- ============================== LANDING ============================== -->
+<main id="home" class="view">
+  <header class="top">
+    <a class="mark" href="#" aria-label="Veridot">Ver<span class="i">ı<b></b></span>dot</a>
+    <nav class="pillnav" aria-label="Sections">
+      <a href="#dots">What the dots mean</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#setup" data-go="setup">Setup</a>
+    </nav>
+    <a class="openx" href="https://x.com/home">Open X
+      <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="light" aria-hidden="true"></div>
+    <div class="rig" id="rig" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="xbar">
+            <div class="status"><span>9:41</span><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+            <div class="xtabs"><span>For you</span><span class="on">Following</span></div>
+          </div>
+          <div class="feed" id="feed"></div>
+          <div class="phud">
+            <span class="c g"><i></i><b data-k="green">0</b></span>
+            <span class="c r"><i></i><b data-k="red">0</b></span>
+            <span class="c a"><i></i><b data-k="amber">0</b></span>
+            <span class="c y"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 2.8a6.2 6.2 0 0 0-3.6 11.3c.6.5 1 1.2 1 2V16h5.2v-.1c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 12 2.8z"/></svg><b data-k="idea">0</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h1><span class="l1">Know what's true</span><span class="l2">before you share it<span class="dot" aria-hidden="true"></span></span></h1>
+      <p class="lede">Veridot checks your X feed as you scroll. A green dot when sources confirm a post, red when they contradict it, amber when nobody knows yet. Good ideas save themselves.</p>
+      <button class="cta" data-go="setup">Get started
+        <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+    <div class="scrollhint" aria-hidden="true">scroll</div>
+  </section>
+
+  <section id="dots" class="legend">
+    <div class="legend-head">
+      <h2>What the dots mean</h2>
+      <p>Every post on your feed gets read. Only the ones with something to say get a mark, so your feed stays quiet.</p>
+    </div>
+    <ul class="rows">
+      <li><span class="sw g"></span><b>Verified</b><span>A live web search found reliable sources that back it up.</span></li>
+      <li><span class="sw r"></span><b>Likely false</b><span>Sources contradict it, or it's a known hoax. Never decided from memory alone.</span></li>
+      <li><span class="sw a"></span><b>Unverified</b><span>Too new or too thin to call either way. An honest maybe beats a confident guess.</span></li>
+      <li id="ideas"><span class="sw y"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 2.8a6.2 6.2 0 0 0-3.6 11.3c.6.5 1 1.2 1 2V16h5.2v-.1c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 12 2.8z"/></svg></span><b>Idea</b><span>A specific, useful idea. It goes to your list, with a deep dive and a research prompt one click away.</span></li>
+      <li><span class="sw n"></span><b>No mark</b><span>Opinions, jokes and personal posts are left alone.</span></li>
+    </ul>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <p class="pledge">Your keys stay in this browser. The posts you scroll past go to Groq and Google to be checked, and nothing else leaves. There's no account to make.</p>
+    <button class="cta" data-go="setup">Get started
+      <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+  </section>
+
+  <footer class="foot">
+    <span class="mark small">Ver<span class="i">ı<b></b></span>dot</span>
+    <p class="disclaimer">Veridot uses AI and can make mistakes. Check important claims at the source before you share them.</p>
+    <span><a href="https://claude.ai/artifact/8wx3vpNbz6ikcofARfU9m2" target="_blank" rel="noopener">Privacy policy</a> · Not affiliated with X.</span>
+  </footer>
+</main>
+
+<!-- ============================== SETUP ============================== -->
+<main id="setup" class="view setup" hidden>
+  <aside class="left" aria-hidden="true">
+    <canvas id="field"></canvas>
+    <div class="card">
+      <div class="card-head">
+        <b>Who checks your feed</b>
+        <span>Free tiers, running on your own keys</span>
+      </div>
+      <div class="chk" data-k="groq">
+        <span class="tag">GQ</span>
+        <span class="t"><b>Sorting posts</b><span>Groq, about 100 batches a day</span></span>
+        <span class="st" id="st-sort"><i></i>Needs key</span>
+      </div>
+      <div class="chk" data-k="gemini">
+        <span class="tag">GM</span>
+        <span class="t"><b>Google Search checks</b><span>Gemini, resets daily</span></span>
+        <span class="st" id="st-google"><i></i>Optional</span>
+      </div>
+      <div class="chk" data-k="groq">
+        <span class="tag">GQ</span>
+        <span class="t"><b>Backup web search</b><span>Groq, when Google runs out</span></span>
+        <span class="st" id="st-backup"><i></i>Needs key</span>
+      </div>
+      <p class="card-foot">Keys are stored only in this browser.</p>
+    </div>
+  </aside>
+
+  <section class="right">
+    <div class="rtop">
+      <a class="mark" href="#" data-go="home" aria-label="Back to the Veridot overview">Ver<span class="i">ı<b></b></span>dot</a>
+      <span class="already">Already connected? <a href="https://x.com/home">Open X</a></span>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <h1>Connect your free keys <span class="quick">(takes 1 minute)</span></h1>
+      <p class="sub">Neither one asks for a card.</p>
+
+      <div class="field">
+        <div class="lab"><label for="groqKey">Groq key</label><button type="button" class="howto" aria-expanded="false" aria-controls="steps-groq">Get a free key</button></div>
+        <ol class="steps" id="steps-groq" hidden>
+          <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> and sign in with Google.</li>
+          <li>Click <b>Create API Key</b>, name it Veridot, and submit.</li>
+          <li>Copy the key (it starts with <code>gsk_</code>) and paste it below. Groq shows it only once.</li>
+        </ol>
+        <div class="inp">
+          <input id="groqKey" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="eye" data-for="groqKey" aria-label="Show or hide the Groq key"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <p class="msg" id="msg-groq" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="lab"><label for="geminiKey">Gemini key <em>recommended</em></label><button type="button" class="howto" aria-expanded="false" aria-controls="steps-gemini">Get a free key</button></div>
+        <ol class="steps" id="steps-gemini" hidden>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li>
+          <li>Click <b>Create API key</b> and pick any project, or let it create one.</li>
+          <li>Copy the key (it starts with <code>AIza</code>) and paste it below.</li>
+        </ol>
+        <div class="inp">
+          <input id="geminiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="eye" data-for="geminiKey" aria-label="Show or hide the Gemini key"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <p class="msg" id="msg-gemini" aria-live="polite"></p>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" />
+        <span>Send the posts I scroll past to Groq and Google so they can be checked.</span>
+      </label>
+      <p class="msg" id="msg-consent" aria-live="polite"></p>
+
+      <button class="primary" id="connect" type="submit">Connect keys</button>
+      <p class="done" id="done" hidden>Connected. Open X and scroll; dots show up within a few seconds.</p>
+
+      <div class="or"><span>or</span></div>
+      <button class="skip" id="skip" type="button">Skip for now</button>
+      <div class="caveat" id="caveat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <p>Without keys, Veridot works at reduced efficiency. Adding a key is recommended.</p>
+      </div>
+      <p class="msg" id="msg-skip" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<script src="secrets.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

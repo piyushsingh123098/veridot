@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veridot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">
+        <span class="mark">Ver<span class="i">ı<b></b></span>dot</span>
+        <span id="statusLine" class="sub">Loading…</span>
+      </div>
+      <button id="power" class="switch" role="switch" aria-checked="true" aria-label="Run Veridot on X"></button>
+    </header>
+    <a id="updateBanner" class="update hidden" target="_blank" rel="noopener noreferrer"></a>
+
+    <nav class="tabs">
+      <button data-tab="ideas" class="on">Ideas <span id="ideaCount" class="n">0</span></button>
+      <button data-tab="today">Today</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- IDEAS -->
+    <section id="tab-ideas">
+      <div class="searchrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20 20"/></svg>
+        <input id="search" class="search" placeholder="Search ideas" aria-label="Search ideas" />
+      </div>
+      <div id="tagChips" class="chips"></div>
+      <div id="ideas" class="list"></div>
+      <div class="actions">
+        <button id="export" class="btn">Export CSV</button>
+        <button id="copyMd" class="btn ghost">Copy as Markdown</button>
+        <button id="clear" class="btn ghost danger">Clear all</button>
+      </div>
+      <div class="backup">
+        <button id="backupIdeas" class="linkbtn">Back up ideas</button>
+        <button id="restoreIdeas" class="linkbtn">Restore from a backup</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden />
+      </div>
+      <p id="backupMsg" class="backupmsg" aria-live="polite"></p>
+    </section>
+
+    <!-- TODAY -->
+    <section id="tab-today" class="hidden">
+      <div class="ledger">
+        <div class="lrow"><span class="dot g"></span><span>Verified</span><b id="sGreen">0</b></div>
+        <div class="lrow"><span class="dot r"></span><span>Likely false</span><b id="sRed">0</b></div>
+        <div class="lrow"><span class="dot a"></span><span>Unverified</span><b id="sAmber">0</b></div>
+        <div class="lrow"><span class="dot y"></span><span>Ideas saved</span><b id="sIdeas">0</b></div>
+      </div>
+      <h4>Free quota used today</h4>
+      <div class="rows">
+        <div class="row"><span>Sorting posts <em>Groq</em></span><span id="pGroq" class="state"></span><span id="qClassify" class="v">0</span></div>
+        <div class="row"><span>Google Search checks <em>Gemini</em></span><span id="pGemini" class="state"></span><span id="qGemini" class="v">0</span></div>
+        <div class="row"><span>Backup web search <em>Groq</em></span><span id="pGroqSearch" class="state"></span><span id="qGroqSearch" class="v">0</span></div>
+      </div>
+      <p class="note">Free quotas reset every day at 1:30 PM IST. While a checker is paused, news stays amber instead of being guessed.</p>
+      <button id="resetPauses" class="btn ghost">Retry paused checkers</button>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div id="setupBanner" class="banner hidden">
+        Add a free Groq key to start. <a href="welcome.html#setup" target="_blank">Open the full setup page</a>
+      </div>
+
+      <div class="field">
+        <div class="lab"><label for="groqKey">Groq key</label><a href="https://console.groq.com/keys" target="_blank" rel="noopener">Get a free key</a></div>
+        <div class="inp">
+          <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+          <button class="eye" data-for="groqKey" aria-label="Show or hide the Groq key"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <p class="hint"><span id="tGroq" class="test"></span></p>
+      </div>
+
+      <div class="field">
+        <div class="lab"><label for="geminiKey">Gemini key <em>recommended</em></label><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key</a></div>
+        <div class="inp">
+          <input type="password" id="geminiKey" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          <button class="eye" data-for="geminiKey" aria-label="Show or hide the Gemini key"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <p class="hint"><span id="tGemini" class="test"></span></p>
+      </div>
+
+      <div class="toggles">
+        <div class="row"><span>Use Groq web search when Google runs out</span><button id="useGroqSearch" class="switch" role="switch" aria-label="Use Groq web search as backup"></button></div>
+        <div class="row"><span>Blur likely-false posts</span><button id="blurFalse" class="switch" role="switch" aria-label="Blur likely-false posts"></button></div>
+      </div>
+
+      <details>
+        <summary>Models</summary>
+        <label for="groqModel">Groq sorting model</label>
+        <input type="text" id="groqModel" spellcheck="false" />
+        <label for="groqFallbackModel">Groq fallback model</label>
+        <input type="text" id="groqFallbackModel" spellcheck="false" />
+        <label for="groqSearchModel">Groq web-search model</label>
+        <input type="text" id="groqSearchModel" spellcheck="false" />
+        <label for="geminiModel">Gemini model (keep a 2.5 model; free search needs it)</label>
+        <input type="text" id="geminiModel" spellcheck="false" />
+        <button id="clearCache" class="btn ghost small">Clear saved verdicts</button>
+      </details>
+
+      <div class="actions">
+        <button id="save" class="btn">Test and save</button>
+        <span id="saved" class="saved"></span>
+      </div>
+    </section>
+  </div>
+  <script src="config.js"></script>
+  <script src="secrets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* X Truth Lens — styles applied to X's own page (everything else lives in shadow DOM) */
+
+.xtl-badge-host {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+html[data-xtl-off] .xtl-badge-host { display: none !important; }
+
+/* thin red edge on tweets that are likely false */
+html:not([data-xtl-off]) article[data-xtl="red"] {
+  box-shadow: inset 3px 0 0 #f4212e;
+  transition: box-shadow .4s ease;
+}
+
+/* optional: blur likely-false tweets until clicked */
+html[data-xtl-blur]:not([data-xtl-off]) article[data-xtl="red"]:not([data-xtl-reveal]) [data-testid="tweetText"],
+html[data-xtl-blur]:not([data-xtl-off]) article[data-xtl="red"]:not([data-xtl-reveal]) [data-testid="tweetPhoto"],
+html[data-xtl-blur]:not([data-xtl-off]) article[data-xtl="red"]:not([data-xtl-reveal]) [data-xtl-text],
+html[data-xtl-blur]:not([data-xtl-off]) article[data-xtl="red"]:not([data-xtl-reveal]) img[src*="/media/"] {
+  filter: blur(6px);
+  cursor: pointer;
+  transition: filter .35s ease;
+  user-select: none;
+}
